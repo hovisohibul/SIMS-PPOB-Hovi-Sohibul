@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import ApiClient from ".";
 import { useDispatch } from "react-redux";
 import { setIsLoading } from "@/store/loadingSlice";
@@ -27,5 +27,22 @@ export const usePayTransaction = () => {
     postPay: mutate,
     isSuccess,
     error,
+  };
+};
+
+export const useAllTransaction = (param?: {
+  offset?: number;
+  limit?: number;
+}) => {
+  const { data, isLoading, error, refetch } = useQuery({
+    queryKey: ["transaction-history", param],
+    queryFn: () => ApiClient.transaction.get(param),
+  });
+
+  return {
+    transactionItems: data?.data.records || [],
+    isLoading,
+    error,
+    refetch,
   };
 };

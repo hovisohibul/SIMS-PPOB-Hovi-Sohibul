@@ -17,6 +17,8 @@ class ApiClient {
     post: (payload: IFormBalance) => Client.post("/topup", payload),
   };
   transaction = {
+    get: (param?: { offset?: number; limit?: number }) =>
+      Client.get<IResTransaction>("/transaction/history", param),
     post: (payload: ITransaction) => Client.post("/transaction", payload),
   };
   upload = {
