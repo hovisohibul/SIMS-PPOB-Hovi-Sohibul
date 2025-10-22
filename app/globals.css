@@ -1,42 +1,30 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import url("../style/loading.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.div-scrollbar::-webkit-scrollbar {
+  @apply size-[8px] rounded-full;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.div-scrollbar::-webkit-scrollbar-track {
+  @apply bg-[#F7F7F7] dark:bg-neutral-600;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+.div-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-[#B3B3B3] rounded-full;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.div-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-neutral-100;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+.div-scrollbar::-webkit-scrollbar {
+  @apply inline-block;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  @apply hidden;
 }
